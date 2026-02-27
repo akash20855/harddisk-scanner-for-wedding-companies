@@ -4,6 +4,7 @@ import time
 from googleapiclient.discovery import build
 from google.oauth2 import service_account
 import threading
+from git_helper import git_commit_scan
 
 # --- CONFIGURATION ---
 SPREADSHEET_ID = '1HpehIhAczHWpTPR7QRE0xXThN3JCqEZ0oi2feGsuwO4'
@@ -82,6 +83,8 @@ def scan_and_upload(drive_path=None):
             spreadsheetId=SPREADSHEET_ID, range=RANGE_NAME,
             valueInputOption="USER_ENTERED", body=body).execute()
         
+        # Commit to git
+        git_commit_scan(len(data_to_save))
         return len(data_to_save)
     except Exception as e:
         print(f"Error uploading to sheets: {e}")
